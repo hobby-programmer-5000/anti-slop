@@ -15,9 +15,21 @@ A skill that audits AI output for failures before it ships: hallucinated and fab
 | `scripts/guard.py` | Deterministic pre-delivery checks (standard library only) |
 | `evals/` | A/B test cases |
 
+## Install
+
+For Claude Code, copy `SKILL.md`, `references/` and `scripts/` into your user skills folder. It then applies to every project. `evals/` is not needed to use the skill.
+
+```bash
+git clone https://github.com/hobby-programmer-5000/anti-slop.git
+mkdir -p ~/.claude/skills/anti-slop
+cp -r anti-slop/SKILL.md anti-slop/references anti-slop/scripts ~/.claude/skills/anti-slop/
+```
+
+To use it in one project only, copy into that project's `.claude/skills/` instead. `anti-slop` shows up in the skill list from the next session. For other agents, put the same files in that agent's skills folder and configure it to read `SKILL.md` before substantive work.
+
 ## Usage
 
-Copy `SKILL.md`, `references/` and `scripts/` into your skills directory, and configure your agent to read `SKILL.md` before substantive work.
+The agent calls the skill on its own for research, verification, code review, work involving personal data, and long multi-step tasks. To make sure it is used, say "use the anti-slop skill" in the request.
 
 Run the deterministic checks with `python scripts/guard.py [--name NAME]... [--exclude GLOB]... PATH...`. Exclude test fixtures that hold fake personal data, for example `--exclude "*/evals/*"`.
 
@@ -45,4 +57,5 @@ Not claimed:
 ## Status
 
 - License: MIT for the skill and code (`LICENSE`), CC BY 4.0 for documentation (`LICENSE-DOCS`)
+- Contributors and roles: `CONTRIBUTORS.md` (owner and Claude)
 - Translations: each localized README is a machine-assisted draft and has not been reviewed. READMEs other than Korean and English do not yet describe `scripts/` or the scope

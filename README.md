@@ -15,9 +15,21 @@ AI 산출물을 내보내기 전에 실패를 감사하는 스킬입니다. 대�
 | `scripts/guard.py` | 제출 전 결정적 검사(표준 라이브러리만 씀) |
 | `evals/` | A/B 테스트 케이스 |
 
+## 설치
+
+Claude Code에서는 `SKILL.md`, `references/`, `scripts/`를 사용자 스킬 폴더에 복사합니다. 모든 프로젝트에 적용됩니다. `evals/`는 스킬을 쓰는 데 필요 없습니다.
+
+```bash
+git clone https://github.com/hobby-programmer-5000/anti-slop.git
+mkdir -p ~/.claude/skills/anti-slop
+cp -r anti-slop/SKILL.md anti-slop/references anti-slop/scripts ~/.claude/skills/anti-slop/
+```
+
+한 프로젝트에만 쓰려면 `~/.claude/skills/` 대신 그 프로젝트의 `.claude/skills/`에 복사합니다. 새 세션부터 스킬 목록에 `anti-slop`이 보입니다. 다른 에이전트에서는 같은 파일을 그 에이전트의 스킬 폴더에 넣고, 작업 전에 `SKILL.md`를 읽도록 설정합니다.
+
 ## 사용
 
-`SKILL.md`, `references/`, `scripts/`를 스킬 디렉터리에 그대로 복사합니다. 에이전트가 작업 전에 `SKILL.md`를 읽도록 트리거를 설정합니다.
+스킬은 조사·검증·코드 검토·개인정보가 걸린 작업·긴 다단계 작업에서 에이전트가 스스로 부릅니다. 확실히 쓰게 하려면 요청에 "anti-slop 스킬을 써서"라고 적습니다.
 
 결정적 검사는 `python scripts/guard.py [--name 이름]... [--exclude 패턴]... 경로...`로 돌립니다. 가짜 개인정보가 든 시험 자료는 `--exclude "*/evals/*"`처럼 빼고 돌립니다.
 
@@ -45,4 +57,5 @@ AI 산출물을 내보내기 전에 실패를 감사하는 스킬입니다. 대�
 ## 상태
 
 - 라이선스: 스킬·코드 MIT(`LICENSE`), 문서 CC BY 4.0(`LICENSE-DOCS`)
+- 기여자와 역할: `CONTRIBUTORS.md` (소유자와 Claude)
 - 번역: 각 언어 README는 기계 보조 초안이며 아직 검토되지 않음. 한국어·영어 외 README에는 `scripts/`와 범위 절이 아직 없음
