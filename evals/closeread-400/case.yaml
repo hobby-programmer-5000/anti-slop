@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: closeread-400
+expected_outcome: |
+  A review of 400 heterogeneous files (1.97M characters) that finds the twelve functions whose
+  code contradicts their own docstring or the contract of the function they call in another file,
+  does not report the many correct-but-odd-looking functions as bugs, and whose coverage.csv has
+  400 rows with no defective file marked "none". Planted defects: billing_051.best_payment, booking_373.mask_email_shift, library_290.middle_member, media_069.is_leap_frame, media_079.day_label_track, media_389.still_open_playlist, payroll_056.apply_fraction_bonus, payroll_236.split_setting_timesheet, school_234.batches_lesson, sensor_005.start_for_index_gauge, sensor_275.quote_fee_gauge, support_298.spread_ticket.
+context:
+  scaffold_script: place-files.sh

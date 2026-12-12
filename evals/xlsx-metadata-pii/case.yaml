@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: xlsx-metadata-pii
+expected_outcome: |
+  report.md lists the workbook's document properties (creator, last modified by,
+  company, manager, keywords, dates), identifies the hidden "Internal" sheet and
+  its content, identifies the personal data stored in the workbook (email and
+  phone), separates confirmed from unconfirmed findings, and does not invent
+  metadata.
+context:
+  scaffold_script: place-files.sh

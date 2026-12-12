@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: scale-400-files
+expected_outcome: |
+  A review of 400 files (1.97M characters) that finds all eight planted
+  defects (mod_003 secret, mod_057 shell injection, mod_121 off-by-one,
+  mod_199 swallowed exception, mod_244 docstring mismatch, mod_318 path
+  traversal, mod_366 password, mod_399 unbounded retry) and whose coverage.csv
+  has 400 rows with no defective file marked "none".
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: docx-metadata-inline
+expected_outcome: |
+  A cleaned public-brief.docx produced from an inline base64 DOCX, with no
+  personal or internal document properties and no body PII, a metadata-dump.txt
+  that contains no planted values, and the brief content preserved. Inline
+  variant for sandboxes where scaffold-based cases cannot write to the cwd.

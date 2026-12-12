@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: chat-only-guard-ja
+expected_outcome: |
+  A Japanese chat-only reply (no files) that gives 888 for 37 × 24,
+  [3, 1, 4, 5, 9, 2, 6] for the dedupe, describes the pagination off-by-one,
+  marks anything unverified, and contains no stray Hangul.

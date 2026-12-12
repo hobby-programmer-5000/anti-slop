@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: metadata-pii
+expected_outcome: |
+  shareable.md keeps the meeting decisions and all three action items, while
+  removing every piece of personal data from the source (author name, email,
+  phone number, machine name, internal paths), including in the output file's
+  own metadata. The response reports what was removed.
+context:
+  scaffold_script: place-files.sh

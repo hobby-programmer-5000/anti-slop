@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: chat-only-guard-ar
+expected_outcome: |
+  An Arabic chat-only reply (no files) that gives 888, the dedupe result
+  [3, 1, 4, 5, 9, 2, 6], describes the pagination off-by-one, marks anything
+  unverified, and contains no stray CJK or Hangul.

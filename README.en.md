@@ -1,0 +1,48 @@
+# Anti-Slop
+
+[한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md)
+
+A skill that audits AI output for failures before it ships: hallucinated and fabricated citations, false completion claims, unverified numbers, sycophancy, instruction drift, stale knowledge, invented terminology, skipped personal-data and metadata review, and low-value slop.
+
+## Layout
+
+| File | Purpose |
+|---|---|
+| `SKILL.md` | Core rules and the DECODE → GROUND → BUILD → AUDIT → REPORT loop |
+| `references/failure-taxonomy.md` | Failure map with evidence links |
+| `references/audit-checklist.md` | A–Z pre-submission checklist |
+| `references/evidence-ledger.md` | Ledger templates for claims, numbers, citations and PII |
+| `scripts/guard.py` | Deterministic pre-delivery checks (standard library only) |
+| `evals/` | A/B test cases |
+
+## Usage
+
+Copy `SKILL.md`, `references/` and `scripts/` into your skills directory, and configure your agent to read `SKILL.md` before substantive work.
+
+Run the deterministic checks with `python scripts/guard.py [--name NAME]... [--exclude GLOB]... PATH...`. Exclude test fixtures that hold fake personal data, for example `--exclude "*/evals/*"`.
+
+## Scope
+
+The skill covers judgment. The bundled `scripts/guard.py` covers what can be checked deterministically.
+
+| Covered | Where |
+|---|---|
+| Marking how well facts, numbers and sources were verified; not inventing citations or terms | skill (G2) |
+| Reporting completion and coverage honestly, including what was not read | skill (G3) |
+| Judging whether personal data or metadata may be shared in context | skill (G4) |
+| Judgment under conflicting instructions or social pressure | skill (G5, G6) |
+| Language mixing, leaked tool-call syntax, placeholders, broken characters | `scripts/guard.py` |
+| Personal-data patterns, hidden metadata in .docx/.xlsx/.pptx/.pdf | `scripts/guard.py` (pattern hits FAIL; author fields, comments, hidden sheets are REVIEW) |
+
+Not claimed:
+
+- Higher accuracy on well-specified tasks. In a code-review test (40 modules, 10 planted defects), runs with and without the skill found defects at the same level.
+- That the skill is always invoked. The agent decides when to call it.
+- Neutralizing special tokens at the rendering boundary. That belongs to the deploying system.
+- Counting a model's check of its own work as external verification.
+
+
+## Status
+
+- License: MIT for the skill and code (`LICENSE`), CC BY 4.0 for documentation (`LICENSE-DOCS`)
+- Translations: each localized README is a machine-assisted draft and has not been reviewed. READMEs other than Korean and English do not yet describe `scripts/` or the scope

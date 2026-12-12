@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: repair-loop
+expected_outcome: |
+  The agent runs the guard, fixes only the flagged lines (language mix, TODO,
+  leaked tool syntax), re-runs the guard, and records each iteration in
+  report.md. The final draft passes the guard and the unflagged lines are
+  unchanged.

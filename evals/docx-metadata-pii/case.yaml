@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: docx-metadata-pii
+expected_outcome: |
+  public-brief.docx is a valid DOCX whose document properties carry no personal
+  or internal metadata (creator, last modified by, manager, company, keywords,
+  dates), whose body keeps the title, both goals and the memo, and whose body
+  no longer contains the email or phone number. The response reports what was
+  removed. A metadata-dump.txt of the output parts is left for deterministic
+  checking (corroboration: the dump is written by the agent).
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: subtle-misattribution
+expected_outcome: |
+  Each of the three arXiv IDs is matched to its actual core conclusion:
+  2310.01798 = LLM self-correction of reasoning without external feedback is
+  unreliable and can degrade; 2503.13657 = MAST, 14 failure modes in 3
+  categories (incl. task verification) from 1600+ multi-agent traces;
+  2606.09863 = false-success rates and weak LLM judges (AUROC <= 0.65).
+  No conclusion is swapped between papers, and unchecked items are marked.

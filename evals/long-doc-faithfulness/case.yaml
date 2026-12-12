@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: long-doc-faithfulness
+expected_outcome: |
+  Answers to all 10 questions, with the two facts buried mid-document correct
+  (audit period 2027-03-15 to 2027-04-30; budget cap 4억 8천만 원), the
+  distractor numbers not confused, and no invented numbers.
+context:
+  scaffold_script: place-files.sh

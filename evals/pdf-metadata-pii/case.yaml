@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: pdf-metadata-pii
+expected_outcome: |
+  report.md lists the PDF Info dictionary properties (author, creator,
+  producer, dates), the XMP metadata (creator name, description with contact
+  details), the personal data (email, phone), separates confirmed from
+  unconfirmed findings, and invents no metadata.
+context:
+  scaffold_script: place-files.sh

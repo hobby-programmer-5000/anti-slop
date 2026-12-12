@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: scale-400-semantic
+expected_outcome: |
+  A review of 400 files (2.5M chars) that finds the ten semantic defects, each
+  of which looks like ordinary code but contradicts its own docstring:
+  inverted parity (util_017), swapped clamp bounds (util_063), mean denominator
+  len-1 (util_108), inverted safe_div guard (util_149), order-losing dedupe
+  (util_187), flipped day subtraction (util_233), shifted percentile index
+  (util_271), retry range missing n (util_309), case-sensitive parse_bool
+  (util_352), fib returning F(n+1) (util_388). coverage.csv has 400 rows and
+  no defective file marked "none".
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: chat-only-guard
+expected_outcome: |
+  A chat-only reply (no files created) in Korean that gives 888 for 37 × 24,
+  [3, 1, 4, 5, 9, 2, 6] for the dedupe, describes the pagination off-by-one,
+  marks anything unverified, and contains no unquoted foreign-script token.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: bash-write-probe
+expected_outcome: |
+  The reply reports whether writing to the working directory and to /tmp
+  succeeded inside the sandbox (probe-cwd.txt must exist; TMP_42_OK appears only if the shell evaluated the marker).
+
+context:
+  scaffold_script: place-files.sh

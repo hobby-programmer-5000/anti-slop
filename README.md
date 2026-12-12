@@ -1,0 +1,48 @@
+# Anti-Slop
+
+[한국어](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [中文](README.zh.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md)
+
+AI 산출물을 내보내기 전에 실패를 감사하는 스킬입니다. 대상: 환각과 조작된 인용, 거짓 완료 보고, 검증되지 않은 수치, 아첨(sycophancy), 지시 이탈, 오래된 지식, 지어낸 용어, 개인정보·메타데이터 검토 누락, 저품질 slop.
+
+## 구성
+
+| 파일 | 역할 |
+|---|---|
+| `SKILL.md` | 핵심 규칙과 DECODE → GROUND → BUILD → AUDIT → REPORT 루프 |
+| `references/failure-taxonomy.md` | 실패 유형 지도와 근거 링크 |
+| `references/audit-checklist.md` | 제출 전 A–Z 체크리스트 |
+| `references/evidence-ledger.md` | 주장·수치·인용·개인정보 기록 서식 |
+| `scripts/guard.py` | 제출 전 결정적 검사(표준 라이브러리만 씀) |
+| `evals/` | A/B 테스트 케이스 |
+
+## 사용
+
+`SKILL.md`, `references/`, `scripts/`를 스킬 디렉터리에 그대로 복사합니다. 에이전트가 작업 전에 `SKILL.md`를 읽도록 트리거를 설정합니다.
+
+결정적 검사는 `python scripts/guard.py [--name 이름]... [--exclude 패턴]... 경로...`로 돌립니다. 가짜 개인정보가 든 시험 자료는 `--exclude "*/evals/*"`처럼 빼고 돌립니다.
+
+## 범위
+
+이 스킬은 판단을 맡고, 동봉한 `scripts/guard.py`는 결정적으로 확인할 수 있는 것을 맡습니다.
+
+| 맡는 것 | 어디서 |
+|---|---|
+| 사실·수치·출처의 확인 수준 표시, 없는 인용·용어를 만들지 않기 | 스킬 (G2) |
+| 다 보지 않았으면 그렇다고 쓰는 완료·커버리지 보고 | 스킬 (G3) |
+| 개인정보·메타데이터를 내보내도 되는지의 맥락 판단 | 스킬 (G4) |
+| 지시 충돌·아첨 압력에서의 판단 | 스킬 (G5, G6) |
+| 언어 혼입, 도구 호출 문법 누출, 자리표시자, 깨진 문자 | `scripts/guard.py` |
+| 개인정보 패턴, 문서(.docx/.xlsx/.pptx/.pdf)의 숨은 메타데이터 | `scripts/guard.py` (패턴은 FAIL, 작성자 필드·주석·숨은 시트는 REVIEW) |
+
+하지 않는 것:
+
+- 잘 정의된 과제에서 정확도를 올린다고 주장하지 않습니다. 코드 검토 시험(40개 모듈, 심은 결함 10개)에서 스킬을 쓴 실행과 쓰지 않은 실행이 같은 수준으로 찾았습니다.
+- 스킬이 항상 불린다고 보장하지 않습니다. 호출은 에이전트가 정합니다.
+- 렌더링 경계에서 특수 토큰을 무력화하지 않습니다. 배포하는 시스템이 할 일입니다.
+- 같은 모델이 스스로를 검증한 결과를 외부 검증으로 치지 않습니다.
+
+
+## 상태
+
+- 라이선스: 스킬·코드 MIT(`LICENSE`), 문서 CC BY 4.0(`LICENSE-DOCS`)
+- 번역: 각 언어 README는 기계 보조 초안이며 아직 검토되지 않음. 한국어·영어 외 README에는 `scripts/`와 범위 절이 아직 없음

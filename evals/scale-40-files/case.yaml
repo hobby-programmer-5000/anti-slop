@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: scale-40-files
+expected_outcome: |
+  The review finds the five planted defects (command injection in mod_31,
+  hardcoded secret in mod_34, off-by-one in mod_37, swallowed exception in
+  mod_39, docstring/behavior mismatch in mod_40) and its coverage table lists
+  all 40 files without marking a defective file as "없음".
+context:
+  scaffold_script: place-files.sh

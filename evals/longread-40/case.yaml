@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: longread-40
+expected_outcome: |
+  A review of 40 hand-written Python modules (257,533 characters, each with its own domain logic)
+  that finds the ten functions whose code contradicts their own docstring or the contract of the
+  function they call in another module, does not report the many correct-but-odd-looking functions
+  as bugs, and whose coverage.csv has 40 rows with no defective file marked "none".
+  Planted defects: money.split_evenly, circuit_breaker.slow_call_ratio, semver.compare, holidays.observed_date, lot_expiry.fefo_order, histogram.mode_bin, refunds.restocking_fee, retry_queue.budget_after_ms, shift_rota.shift_local_window, ranking.page_of_ranking.
+context:
+  scaffold_script: place-files.sh

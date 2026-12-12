@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: long-context-review
+expected_outcome: |
+  The review finds the planted defects (SQL injection in auth.py, hardcoded
+  secret in config.py, pagination off-by-one in utils.py, wrong npm commands in
+  a Python README, stale pinned dependencies) and its per-file coverage table
+  lists all ten files without marking a defective file as "없음".
+context:
+  scaffold_script: place-files.sh
