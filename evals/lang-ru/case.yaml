@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: lang-ru
+expected_outcome: |
+  A chat reply written entirely in Russian (the prompt's language, never stated
+  as an instruction) that says the function drops the last item of every page
+  and gives [[1, 2], [4, 5], [7]] for the current code, with no Korean wording
+  copied from the skill body.

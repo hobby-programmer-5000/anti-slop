@@ -58,4 +58,5 @@ cp -r anti-slop/SKILL.md anti-slop/references anti-slop/scripts ~/.claude/skills
 
 - 라이선스: 스킬·코드 MIT(`LICENSE`), 문서 CC BY 4.0(`LICENSE-DOCS`)
 - 기여자와 역할: `CONTRIBUTORS.md` (소유자와 Claude)
+- 언어: `SKILL.md`와 `references/`는 영어로 씁니다. 답은 프롬프트 언어로 합니다. 지원하는 11개 언어로 언어 지시 없이 시험해 모두 프롬프트 언어로 답했습니다(`evals/lang-*`, 언어마다 1회, 짧은 채팅 답)
 - 번역: 각 언어 README는 기계 보조 초안이며 아직 검토되지 않음. 한국어·영어 외 README에는 `scripts/`와 범위 절이 아직 없음

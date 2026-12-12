@@ -58,4 +58,5 @@ Not claimed:
 
 - License: MIT for the skill and code (`LICENSE`), CC BY 4.0 for documentation (`LICENSE-DOCS`)
 - Contributors and roles: `CONTRIBUTORS.md` (owner and Claude)
+- Language: `SKILL.md` and `references/` are written in English. Replies follow the prompt's language. In a test without any language instruction, all 11 supported languages got replies in the prompt's language (`evals/lang-*`, one run per language, short chat answers)
 - Translations: each localized README is a machine-assisted draft and has not been reviewed. READMEs other than Korean and English do not yet describe `scripts/` or the scope

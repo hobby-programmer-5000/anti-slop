@@ -1,69 +1,69 @@
-# 근거 장부 (Evidence Ledger)
+# Evidence Ledger
 
-주장과 근거를 분리해 기록한다. 긴 작업일수록 기억은 신뢰할 수 없고, 장부는 남는다. 장부는 산출물에 첨부하거나, 보고에 핵심 행만 옮긴다.
+Record claims and their evidence separately. The longer the task, the less you can trust memory, and the ledger stays. Attach the ledger to the deliverable, or copy only the key rows into the report.
 
-## 1. 주장 장부
+## 1. Claim ledger
 
-| ID | 주장 | 출처 | 확인 방법 | 상태 | 비고 |
-|----|------|------|-----------|------|------|
+| ID | Claim | Source | How checked | Status | Notes |
+|----|-------|--------|-------------|--------|-------|
 | C1 |  |  |  | verified / unverified / false / stale-risk |  |
 | C2 |  |  |  |  |  |
 
-- **상태는 하나만** 쓴다. "거의 verified"는 없다.
-- 출처 칸에는 링크·논문·파일·명령을 적는다. "인터넷" 같은 출처는 쓰지 않는다.
-- 같은 원문을 인용한 두 글은 출처 2개가 아니다.
+- Write **one status only**. There is no "almost verified".
+- The source column holds a link, paper, file or command. Never write a source like "the internet".
+- Two texts that cite the same original are not two sources.
 
-## 2. 수치 장부
+## 2. Number ledger
 
-| ID | 수치 | 출처 값 | 내 계산 | 단위 | 일치 여부 |
-|----|------|---------|---------|------|-----------|
+| ID | Number | Source value | My calculation | Unit | Match |
+|----|--------|--------------|----------------|------|-------|
 | N1 |  |  |  |  | yes / no / unverified |
 
-- 내 계산 값과 출처 값이 다르면 둘 다 적고 차이의 원인을 쓴다.
-- 반올림은 명시한다.
+- If my calculation and the source value differ, write both and the reason for the difference.
+- State any rounding.
 
-## 3. 완료 매트릭스
+## 3. Completion matrix
 
-| # | 요구사항 | 상태 | 증거 | 남은 일 |
-|---|----------|------|------|---------|
-| 1 |  | completed / partial / failed / not-started | 명령 출력·파일·테스트·인용 |  |
+| # | Requirement | Status | Evidence | Remaining work |
+|---|-------------|--------|----------|----------------|
+| 1 |  | completed / partial / failed / not-started | command output, file, test, citation |  |
 
-- 증거가 없으면 완료가 아니다.
+- Without evidence, it is not done.
 
-## 4. 인용 장부
+## 4. Citation ledger
 
-| ID | 인용 | 실제로 존재하는가 | 주장을 뒷받침하는가 | 접근일 |
-|----|------|------------------|--------------------|--------|
+| ID | Citation | Does it exist? | Does it support the claim? | Accessed |
+|----|----------|----------------|----------------------------|----------|
 | R1 |  | yes / no / unverified | yes / no / partial |  |
 
-- "존재한다"와 "주장을 뒷받침한다"는 별개다. 둘 다 확인한다.
+- "It exists" and "it supports the claim" are separate. Check both.
 
-## 5. 검증 실행 기록
+## 5. Verification run log
 
-| ID | 검증 항목 | 명령/방법 | 결과 | 출력 요약 |
-|----|-----------|-----------|------|-----------|
+| ID | What was checked | Command / method | Result | Output summary |
+|----|------------------|------------------|--------|----------------|
 | V1 |  |  | pass / fail / error |  |
 
-- 실행하지 않은 검증은 적지 않는다. "할 예정"이면 예정이라고 쓴다.
+- Do not record a check you did not run. If it is planned, write that it is planned.
 
-## 6. 개인정보·메타데이터 점검 기록
+## 6. Personal data and metadata check log
 
-| 파일 | 본문 PII | 메타데이터 | 첨부/EXIF | 조치 | 확인 |
-|------|----------|------------|-----------|------|------|
-|  |  |  |  | 삭제 / 마스킹 / 유지 |  |
+| File | PII in body | Metadata | Attachments / EXIF | Action | Checked |
+|------|-------------|----------|--------------------|--------|---------|
+|  |  |  |  | delete / mask / keep |  |
 
-- 지운 것은 백업 위치를 적는다.
-- 보존해야 하는 메타데이터는 이유를 적는다.
+- For anything removed, write where the backup is.
+- For metadata that must be kept, write why.
 
-## 7. 미해결·위험 목록
+## 7. Open items and risks
 
-| ID | 항목 | 왜 해결 못 했는가 | 위험도 | 다음 행동 |
-|----|------|------------------|--------|-----------|
+| ID | Item | Why it could not be resolved | Risk | Next action |
+|----|------|------------------------------|------|-------------|
 | O1 |  |  | high / medium / low |  |
 
-## 8. 사용 규칙
+## 8. Rules of use
 
-1. 주장을 쓰기 전에 장부에 행이 있는지 확인한다. 없으면 추가하거나 주장을 빼라.
-2. 보고서의 요약은 장부에서만 만든다. 장부에 없는 요약은 새 주장이다.
-3. 장부를 채우는 행위 자체가 목적이 아니다. 빈 행을 그럴듯하게 채우면 그게 slop이다.
-4. 마지막에 장부를 다시 읽고, 상태가 바뀐 행을 갱신한다.
+1. Before writing a claim, check that it has a row in the ledger. If not, add one or drop the claim.
+2. Build the report's summary only from the ledger. A summary line that is not in the ledger is a new claim.
+3. Filling in the ledger is not the goal. Filling empty rows with plausible text is itself slop.
+4. At the end, re-read the ledger and update every row whose status changed.
