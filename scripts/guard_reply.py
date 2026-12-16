@@ -1,4 +1,4 @@
-"""Check one reply or file for language mixing in Korean text, leaked tool-call syntax and placeholders.
+"""Check one reply or file for language mixing, leaked tool-call syntax and placeholders.
 
 usage: python guard_reply.py FILE   (or - for stdin)
 Code blocks, inline code, markdown links and quoted spans are skipped.
@@ -8,24 +8,50 @@ import re
 import sys
 from pathlib import Path
 
-SCRIPTS = {
-    "cjk": r"[぀-ヿ一-鿿]",
+SCRIPT_FAMILIES = {
+    "latin": r"[A-Za-zÀ-ÖØ-öø-ÿĀ-ſ]",
+    "hangul": r"[가-힯ㄱ-ㅣ]",
+    "kana": r"[぀-ヿ]",
+    "cjk": r"[一-鿿]",
     "cyrillic": r"[Ѐ-ӿ]",
     "arabic": r"[؀-ۿ]",
     "devanagari": r"[ऀ-ॿ]",
 }
+
+_COMPANIONS = {frozenset({"kana", "cjk"})}
+
+
+def _unexpected(primary, other):
+    if other == "latin" or other == primary:
+        return False
+    return frozenset({primary, other}) not in _COMPANIONS
 
 
 def check(text):
     scan = re.sub(r"```.*?```", "", text, flags=re.S)
     scan = re.sub(r"`[^`]*`", "", scan)
     scan = re.sub(r"\[[^\]]*\]\([^)]*\)", "", scan)
-    scan = re.sub(r"[\"'«»“”‘’][^\"'«»“”‘’\n]*[\"'«»“”‘’]", "", scan)
+    scan = re.sub(r"[\"'«»“”‘’][^\"\'«»“”‘’\n]*[\"'«»“”‘’]", "", scan)
     issues = []
-    if re.search(r"[가-힯]", scan):
-        for name, rx in SCRIPTS.items():
+    counts = {}
+    for name, rx in SCRIPT_FAMILIES.items():
+        n = len(re.findall(rx, scan))
+        if n:
+            counts[name] = n
+    if counts:
+        primary = max(counts, key=counts.get)
+        total = sum(counts.values())
+        for name, rx in SCRIPT_FAMILIES.items():
+            if not _unexpected(primary, name):
+                continue
+            minority = counts.get(name, 0)
+            if total > 200 and minority > 50 and minority > total * 0.20:
+                continue
             for m in re.finditer(rx, scan):
-                issues.append(f"language-mix: {name} near {scan[max(0, m.start() - 20):m.end() + 20]!r}")
+                issues.append(
+                    f"language-mix: {name} near "
+                    f"{scan[max(0, m.start() - 20):m.end() + 20]!r}"
+                )
     for m in re.finditer(r"</?(?:invoke|parameter|function_calls|SQL|antml:\w+)[^>]*>", scan):
         issues.append(f"tool-syntax: {m.group(0)[:40]}")
     for m in re.finditer(r"\b(TODO|TBD|FIXME|INSERT_[A-Z_]+|PASTE_[A-Z_]+)\b", scan):
