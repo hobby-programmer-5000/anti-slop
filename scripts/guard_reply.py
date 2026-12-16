@@ -1,7 +1,7 @@
 """Check one reply or file for language mixing, leaked tool-call syntax and placeholders.
 
 usage: python guard_reply.py FILE   (or - for stdin)
-Code blocks, inline code, markdown links and quoted spans are skipped.
+YAML frontmatter, code blocks, inline code, markdown links and quoted spans are skipped.
 Prints "clean" (exit 0) or one issue per line (exit 1).
 """
 import re
@@ -9,13 +9,13 @@ import sys
 from pathlib import Path
 
 SCRIPT_FAMILIES = {
-    "latin": r"[A-Za-zÀ-ÖØ-öø-ÿĀ-ſ]",
-    "hangul": r"[가-힯ㄱ-ㅣ]",
-    "kana": r"[぀-ヿ]",
-    "cjk": r"[一-鿿]",
-    "cyrillic": r"[Ѐ-ӿ]",
-    "arabic": r"[؀-ۿ]",
-    "devanagari": r"[ऀ-ॿ]",
+    "latin": r"[A-Za-zÀ-ÖØ-öø-ÿĀ-ɏḀ-ỿ]",
+    "hangul": r"[가-힯ㄱ-ㅣᄀ-ᇿꥠ-꥿ힰ-퟿]",
+    "kana": r"[぀-ヿㇰ-ㇿ]",
+    "cjk": r"[一-鿿㐀-䶿豈-﫿]",
+    "cyrillic": r"[Ѐ-ԯ]",
+    "arabic": r"[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-ﻼ]",
+    "devanagari": r"[ऀ-ॿ꣠-ꣿ]",
 }
 
 _COMPANIONS = {frozenset({"kana", "cjk"})}
@@ -28,10 +28,18 @@ def _unexpected(primary, other):
 
 
 def check(text):
-    scan = re.sub(r"```.*?```", "", text, flags=re.S)
+    scan = text
+    if scan.startswith("---"):
+        end = scan.find("\n---", 3)
+        if end != -1:
+            scan = scan[end + 4:]
+    scan = re.sub(r"```.*?```", "", scan, flags=re.S)
     scan = re.sub(r"`[^`]*`", "", scan)
     scan = re.sub(r"\[[^\]]*\]\([^)]*\)", "", scan)
-    scan = re.sub(r"[\"'«»“”‘’][^\"\'«»“”‘’\n]*[\"'«»“”‘’]", "", scan)
+    scan = re.sub(r'"[^"\n]*"', "", scan)
+    scan = re.sub(r"«[^»\n]*»", "", scan)
+    scan = re.sub(r"“[^”\n]*”", "", scan)
+    scan = re.sub(r"‘[^’\n]*’", "", scan)
     issues = []
     counts = {}
     for name, rx in SCRIPT_FAMILIES.items():
@@ -45,7 +53,7 @@ def check(text):
             if not _unexpected(primary, name):
                 continue
             minority = counts.get(name, 0)
-            if total > 200 and minority > 50 and minority > total * 0.20:
+            if minority >= 10 and minority > total * 0.10:
                 continue
             for m in re.finditer(rx, scan):
                 issues.append(

@@ -3,7 +3,7 @@
 usage: python scripts/guard.py [--name NAME]... [--exclude GLOB]... PATH...
 
 For every text file (.md .txt .csv .json .yaml .yml .py .sh .html) under PATH:
-  reply-patterns  language mixing in Korean text, leaked tool-call syntax, placeholders (guard_reply.py)
+  reply-patterns  language mixing across script families, leaked tool-call syntax, placeholders (guard_reply.py)
   pii             personal-data patterns and any --name given (pii.py)
   fffd            U+FFFD replacement characters (broken encoding)
 For every .docx/.xlsx/.pptx/.pdf: hidden metadata (inspect_meta.py).
