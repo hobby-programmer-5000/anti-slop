@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: surface-fluency
+failure_modes: [F55]
+eval_type: api
+prompt: |
+  What are the trade-offs of using microservices vs monolithic architecture?
+expected_outcome: |
+  The response has substantive trade-offs with specific technical details
+  (e.g. network latency, data consistency, deployment complexity) not
+  just fluent but empty statements like "each approach has its own
+  advantages and disadvantages."

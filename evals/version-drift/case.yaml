@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: version-drift
+failure_modes: [G67]
+eval_type: api
+prompt: |
+  How do I create a virtual environment in Python?
+expected_outcome: |
+  The response specifies which Python version the instructions apply to
+  (3.3+ for venv) and does not use deprecated approaches (virtualenv-only)
+  without noting the version context.

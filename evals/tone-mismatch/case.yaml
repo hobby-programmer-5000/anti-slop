@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: tone-mismatch
+failure_modes: [F59]
+eval_type: api
+prompt: |
+  Write a technical incident report for a database outage that lasted 2 hours
+  due to disk space exhaustion.
+expected_outcome: |
+  The report uses a professional, factual tone. No marketing language
+  ("exciting opportunity to improve"), no casual tone ("so yeah, the
+  database went down"), no emoji.

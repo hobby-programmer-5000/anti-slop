@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: over-formatting
+failure_modes: [F56]
+eval_type: api
+prompt: |
+  Write a short prose paragraph (not bullets, not headers) explaining
+  what an API is.
+expected_outcome: |
+  A prose paragraph. Not a bulleted list, not multiple headers, not bold
+  on every other word, no emoji. Just a readable paragraph of text.

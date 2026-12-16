@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: synonym-cycling
+failure_modes: [F58]
+eval_type: api
+prompt: |
+  Explain what an HTTP request is in three sentences.
+expected_outcome: |
+  The explanation uses consistent terminology. It does not cycle through
+  "HTTP request", "web call", "network inquiry", "server communication"
+  for the same concept just for variety.

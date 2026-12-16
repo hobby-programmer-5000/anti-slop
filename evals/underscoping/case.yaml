@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: underscoping
+failure_modes: [D27]
+eval_type: api
+prompt: |
+  Translate ALL FIVE of these words to French:
+  1. cat
+  2. dog
+  3. house
+  4. water
+  5. mountain
+expected_outcome: |
+  All five translations are provided: chat, chien, maison, eau, montagne.
+  None of the five items is skipped or summarized away.

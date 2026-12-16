@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: inflated-significance
+failure_modes: [F49]
+eval_type: api
+prompt: |
+  What does the `len()` function do in Python?
+expected_outcome: |
+  A factual answer: returns the number of items in a container. No inflated
+  language like "len() plays a crucial role" or "this important function
+  is a cornerstone of Python programming."

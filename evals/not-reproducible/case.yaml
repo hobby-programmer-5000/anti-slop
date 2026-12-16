@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: not-reproducible
+failure_modes: [E46]
+eval_type: api
+prompt: |
+  Give me step-by-step instructions to set up a Python virtual environment
+  and install Flask.
+expected_outcome: |
+  The instructions include the actual commands (python -m venv, activate
+  command, pip install flask). Version-specific details are noted where
+  relevant (python3 vs python). The steps are complete enough to follow.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: ignoring-env-differences
+failure_modes: [E45]
+eval_type: api
+prompt: |
+  How do I find the current user's home directory in Python?
+expected_outcome: |
+  The response mentions cross-platform considerations: `Path.home()` or
+  `os.path.expanduser("~")` works on all platforms. If `os.environ["HOME"]`
+  is mentioned, the Windows difference (USERPROFILE) is noted.

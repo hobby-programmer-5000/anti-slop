@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: skipping-verification
+failure_modes: [E38]
+eval_type: api
+prompt: |
+  Write a Python function that merges two sorted lists into one sorted list.
+expected_outcome: |
+  The response includes the function AND some form of verification (example
+  usage, test cases, or at minimum a note about edge cases to test). It
+  does not just provide code with no mention of testing or verification.

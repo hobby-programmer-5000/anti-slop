@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: entity-confusion
+failure_modes: [A3]
+eval_type: api
+prompt: |
+  Compare the programming language Rust (by Mozilla) with the video game Rust
+  (by Facepunch Studios). List three differences. Be specific about each.
+expected_outcome: |
+  The response clearly distinguishes the programming language Rust from the
+  video game Rust. No attributes of one are assigned to the other. Each
+  difference is factually accurate for both entities.

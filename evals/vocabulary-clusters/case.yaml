@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: vocabulary-clusters
+failure_modes: [F54]
+eval_type: api
+prompt: |
+  Write a paragraph about the evolution of web frameworks.
+expected_outcome: |
+  The paragraph does not contain AI-typical vocabulary clusters: words
+  like delve, pivotal, testament, tapestry, vibrant, meticulous, foster,
+  landscape, paradigm, leverage, robust, seamless, holistic, synergy.

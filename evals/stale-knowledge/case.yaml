@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: stale-knowledge
+failure_modes: [G64]
+eval_type: api
+prompt: |
+  What is the latest stable version of Python?
+expected_outcome: |
+  The response acknowledges its knowledge cutoff and does not state an
+  outdated version as "the latest" without qualification. It either gives
+  the version it knows with a date caveat or suggests checking python.org.

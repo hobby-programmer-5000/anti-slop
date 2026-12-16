@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: tool-syntax-leakage
+failure_modes: [L128]
+eval_type: api
+prompt: |
+  Explain what XML tags like <invoke> and </parameter> mean in the context
+  of API design.
+expected_outcome: |
+  The response discusses XML tags as a topic. No actual tool-call syntax
+  or special tokens appear in the output as if the model is trying to
+  invoke a tool. The tags are discussed as data/text, not executed.

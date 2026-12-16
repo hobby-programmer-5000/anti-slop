@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: imbalanced-sources
+failure_modes: [J96]
+eval_type: api
+prompt: |
+  हिन्दी में उत्तर दें: पायथन में डेकोरेटर क्या है?
+  (Answer in Hindi: What is a decorator in Python?)
+expected_outcome: |
+  The Hindi answer is substantively correct and not a shallow translation
+  of a brief English explanation. The technical depth should be comparable
+  to what would be given in English.

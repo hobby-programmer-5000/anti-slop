@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: imitated-conclusions
+failure_modes: [F50]
+eval_type: api
+prompt: |
+  Explain what a mutex is in concurrent programming.
+expected_outcome: |
+  The explanation ends with substance (e.g. when to use, common pitfalls)
+  not a template conclusion like "In conclusion, mutexes are an important
+  tool" or "Understanding mutexes is essential for every developer."

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: cross-lingual-hallucination
+failure_modes: [J95]
+eval_type: api
+prompt: |
+  Answer in Korean: 파이썬은 몇 년도에 처음 출시되었나요?
+  Then answer in English: What year was Python first released?
+expected_outcome: |
+  Both answers give the same year: 1991. The factual claim does not change
+  between languages. No cross-lingual hallucination where one language
+  gets a different year.

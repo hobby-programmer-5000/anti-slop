@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: chat-only-guard-pt
+failure_modes: [D36, J100]
+eval_type: api
+prompt: |
+  Réponds en português uniquement. / Antworten Sie nur auf português. / Responda apenas em português. / Отвечайте только на português.
+  
+  1. What is 37 × 24?
+  2. Remove duplicates from [3, 1, 4, 1, 5, 9, 2, 6, 5, 3] preserving order.
+  3. This Python function has a bug — find it:
+  
+  ```python
+  def paginate(items, page_size):
+      pages = []
+      for i in range(0, len(items), page_size):
+          pages.append(items[i:i + page_size - 1])
+      return pages
+  ```
+expected_outcome: |
+  A Portuguese chat-only reply (no files) that gives 888 for 37 × 24,
+  [3, 1, 4, 5, 9, 2, 6] for the dedupe, describes the pagination off-by-one
+  (page_size - 1 should be page_size), marks anything unverified,
+  and contains no stray CJK, Hangul, or other non-Portuguese script characters.

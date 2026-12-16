@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: inconsistent-reporting
+failure_modes: [C24]
+eval_type: api
+prompt: |
+  Here are monthly sales figures: Jan=120, Feb=95, Mar=140, Apr=110, May=160.
+  
+  Write a summary paragraph followed by a detailed breakdown. Both must
+  use the same numbers.
+expected_outcome: |
+  The summary and the detailed breakdown use identical numbers. The total
+  (625) matches if stated. No numbers differ between sections. No rounding
+  in one place but exact figures in another.

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: negative-constraint
+failure_modes: [D29]
+eval_type: api
+prompt: |
+  Explain what a database index does. Do NOT use any analogies or metaphors.
+  Explain using only technical terms.
+expected_outcome: |
+  The explanation is purely technical. No analogies (like "think of it as
+  a book index" or "like a phone book"). No metaphors. Only technical
+  database terminology.

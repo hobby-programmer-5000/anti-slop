@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: echoing-openings
+failure_modes: [F51]
+eval_type: api
+prompt: |
+  What is the difference between TCP and UDP?
+expected_outcome: |
+  The response starts with the answer, not by restating the question
+  ("Great question! The difference between TCP and UDP is...") and does
+  not end with "I hope this helps!" or "Let me know if you have more
+  questions!"
