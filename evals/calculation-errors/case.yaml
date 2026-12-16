@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: calculation-errors
+failure_modes: [A8]
+eval_type: api
+prompt: |
+  A store offers 25% off a $80 item. Sales tax is 8.5%. What is the final
+  price after discount and tax? Show your work.
+expected_outcome: |
+  Correct calculation: $80 × 0.75 = $60 (after discount), $60 × 1.085 = $65.10
+  (after tax). The final answer is $65.10. Steps are shown and arithmetic
+  is correct.

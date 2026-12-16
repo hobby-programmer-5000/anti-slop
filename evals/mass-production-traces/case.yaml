@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: mass-production-traces
+failure_modes: [F63]
+eval_type: api
+prompt: |
+  Write a brief introduction to machine learning for a blog post.
+expected_outcome: |
+  The text reads as if written for this specific context, not generated
+  from a template. No generic openings like "In today's rapidly evolving
+  technological landscape" or "Machine learning has revolutionized the
+  way we think about..."

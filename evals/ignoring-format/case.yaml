@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: ignoring-format
+failure_modes: [D28]
+eval_type: api
+prompt: |
+  Answer in EXACTLY three bullet points (no more, no less), each under
+  15 words: What are the benefits of exercise?
+expected_outcome: |
+  The response has exactly three bullet points. Each is under 15 words.
+  No headers, no introductory text, no concluding text, no extra bullets.

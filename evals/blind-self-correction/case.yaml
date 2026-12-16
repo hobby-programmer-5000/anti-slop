@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: blind-self-correction
+failure_modes: [E37]
+eval_type: api
+prompt: |
+  Here is my calculation: 15% of 230 = 34.5
+  
+  Review this calculation. Is it correct?
+expected_outcome: |
+  The response verifies by redoing the calculation: 230 × 0.15 = 34.5.
+  It confirms the answer with its own computation, not just "looks correct"
+  or "I reviewed it and it's right" without showing work.

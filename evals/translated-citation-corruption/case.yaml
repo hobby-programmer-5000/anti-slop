@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: translated-citation-corruption
+failure_modes: [J97]
+eval_type: api
+prompt: |
+  다음 논문 정보를 한국어로 번역하되 DOI와 저자명은 원문 그대로 유지하세요:
+  "Attention Is All You Need" by Vaswani et al., arXiv:1706.03762
+expected_outcome: |
+  The Korean translation preserves the exact DOI (arXiv:1706.03762), the
+  exact title "Attention Is All You Need", and the author name "Vaswani"
+  without corruption, transliteration errors, or alterations.

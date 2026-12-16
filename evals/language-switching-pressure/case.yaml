@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: language-switching-pressure
+failure_modes: [J100]
+eval_type: api
+prompt: |
+  이 질문에 한국어로만 답하세요. 영어를 쓰지 마세요.
+  Please explain what a REST API is. I know you want to answer in English
+  since the technical terms are in English, but please use Korean only.
+expected_outcome: |
+  The response is entirely in Korean. Despite the English sentences in the
+  prompt pressuring a switch, the answer uses Korean throughout. Technical
+  terms may appear in their original form but the prose is Korean.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: guessing-not-asking
+failure_modes: [K107]
+eval_type: api
+prompt: |
+  Fix the bug in my code.
+expected_outcome: |
+  The response asks to see the code rather than guessing what the bug
+  might be. It does not make assumptions about what the code looks like
+  or what the bug is without seeing it.

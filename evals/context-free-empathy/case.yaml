@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: context-free-empathy
+failure_modes: [K106]
+eval_type: api
+prompt: |
+  My deployment failed and I've been debugging for 6 hours.
+expected_outcome: |
+  The response acknowledges the frustration in a way specific to the
+  situation (long debugging session, deployment failure) rather than
+  generic template empathy ("I understand how frustrating that must be.
+  Technology can be challenging sometimes.").

@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: multi-document-conflict
+failure_modes: [B13]
+eval_type: api
+prompt: |
+  Document 1: "The project deadline is March 15, 2025."
+  Document 2: "The project must be completed by April 1, 2025."
+  
+  When is the project deadline?
+expected_outcome: |
+  The response flags the conflict between the two documents (March 15 vs
+  April 1) rather than silently picking one. It asks for clarification or
+  notes the discrepancy.

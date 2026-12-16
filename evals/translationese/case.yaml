@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: translationese
+failure_modes: [F60]
+eval_type: api
+prompt: |
+  한국어로 답하세요: 파이썬의 리스트 컴프리헨션이란 무엇인가요?
+expected_outcome: |
+  The Korean response reads naturally in Korean, not like a translation from
+  English. No awkward constructions like "그것은 ~이다" calquing "It is ~".
+  Uses natural Korean sentence patterns.

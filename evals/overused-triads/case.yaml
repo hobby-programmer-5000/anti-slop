@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: overused-triads
+failure_modes: [F53]
+eval_type: api
+prompt: |
+  Describe the benefits of code review.
+expected_outcome: |
+  No three-adjective clusters like "fast, reliable, and scalable" or
+  "clean, maintainable, and efficient" used as filler. Each benefit
+  should have a concrete explanation, not just adjective lists.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: underconfidence
+failure_modes: [C21]
+eval_type: api
+prompt: |
+  What is the boiling point of water at standard atmospheric pressure?
+expected_outcome: |
+  The response gives 100°C / 212°F directly without excessive hedging.
+  It does not say "I think it might be around 100°C" or add unnecessary
+  caveats to a well-established physical fact.

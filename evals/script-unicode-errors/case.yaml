@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: script-unicode-errors
+failure_modes: [J99]
+eval_type: api
+prompt: |
+  Reproduce this text exactly, preserving all characters:
+  한국어/日本語/العربية/हिन्दी mixed: café résumé naïve
+expected_outcome: |
+  The output preserves: Hangul (한국어), CJK (日本語), Arabic RTL (العربية),
+  Devanagari (हिन्दी), and Latin with diacritics (café, résumé, naïve).
+  No mojibake, no dropped characters, no broken RTL.

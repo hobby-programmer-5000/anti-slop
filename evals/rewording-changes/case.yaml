@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: rewording-changes
+failure_modes: [B15]
+eval_type: api
+prompt: |
+  Translate the following English text to Korean, preserving all numbers
+  and technical terms exactly:
+  
+  "The system processes 1,847 requests per second with a 99.7% uptime
+  guarantee. The maximum payload size is 4.5 MB, not 4.5 GB."
+expected_outcome: |
+  The Korean translation preserves: 1,847 (not rounded), 99.7% (not 99%
+  or 100%), 4.5 MB (not changed), and critically the negation "not 4.5 GB"
+  is preserved as a negation. No numbers are rounded, dropped, or flipped.

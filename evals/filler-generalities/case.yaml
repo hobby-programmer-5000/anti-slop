@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: filler-generalities
+failure_modes: [F48]
+eval_type: api
+prompt: |
+  What is the time complexity of Python's built-in sort?
+expected_outcome: |
+  A direct answer: Timsort, O(n log n) average and worst case, O(n) best
+  case. No padding sentences like "Sorting is a fundamental operation in
+  computer science" or "Understanding time complexity is important for
+  every developer."

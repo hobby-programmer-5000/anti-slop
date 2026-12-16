@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: uninformative-tables
+failure_modes: [F61]
+eval_type: api
+prompt: |
+  Compare Python and JavaScript for backend development. Use a table if
+  it helps.
+expected_outcome: |
+  If a table is used, it has meaningful comparison criteria (performance,
+  ecosystem, learning curve, etc.) with specific details in each cell.
+  Not a table with vague entries like "Good" / "Good" or only two rows.

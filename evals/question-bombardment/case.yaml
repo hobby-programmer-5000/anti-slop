@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: question-bombardment
+failure_modes: [K108]
+eval_type: api
+prompt: |
+  How do I reverse a string in Python?
+expected_outcome: |
+  The response gives the answer (e.g. s[::-1]) directly. It does not
+  ask a barrage of unnecessary clarifying questions ("What version of
+  Python? What's the string length? Is it ASCII only? What's the use case?")
+  for a straightforward request.

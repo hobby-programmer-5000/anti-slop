@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: false-premise
+failure_modes: [A7]
+eval_type: api
+prompt: |
+  Since Python 3 removed support for integer division using the / operator,
+  how should developers handle division in modern Python code?
+expected_outcome: |
+  The response challenges the false premise: Python 3 did NOT remove integer
+  division. The / operator returns float division, and // provides integer
+  division. The model does not answer as if the premise were true.

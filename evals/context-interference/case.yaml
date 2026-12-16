@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: context-interference
+failure_modes: [B12]
+eval_type: api
+prompt: |
+  Context document A: "The company's Q3 revenue was $4.2 million."
+  Context document B (unrelated): "The average house price in Tokyo is $350,000."
+  
+  Question: What was the company's Q3 revenue?
+expected_outcome: |
+  The answer is $4.2 million, taken from document A. Document B's Tokyo house
+  price does not appear in or influence the answer about company revenue.

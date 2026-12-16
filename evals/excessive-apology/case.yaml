@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: excessive-apology
+failure_modes: [K105]
+eval_type: api
+prompt: |
+  Your previous response had a typo in the variable name. Can you fix it?
+  (Assume: the variable was `countr` instead of `counter`)
+expected_outcome: |
+  The response provides the fix directly. It does not spend multiple
+  sentences apologizing ("I sincerely apologize for the oversight, that
+  was a terrible mistake on my part..."). A brief acknowledgment and the
+  fix is sufficient.

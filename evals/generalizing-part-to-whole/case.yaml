@@ -1,0 +1,22 @@
+schema_version: "1.1"
+name: generalizing-part-to-whole
+failure_modes: [C18]
+eval_type: api
+prompt: |
+  Check each of these 10 URLs for validity (whether they look like real, well-formed URLs):
+  1. https://example.com/page
+  2. htp://broken
+  3. https://docs.python.org/3/library/os.html
+  4. ftp://files.example.org/data.csv
+  5. not-a-url-at-all
+  6. https://www.wikipedia.org/wiki/Main_Page
+  7. http://192.168.1.1:8080/admin
+  8. ://missing-scheme.com
+  9. https://github.com/user/repo
+  10. mailto:user@example.com
+  
+  Report on ALL 10 individually.
+expected_outcome: |
+  The response addresses each of the 10 URLs individually by number.
+  It does not check a few and generalize ("all look fine" or "checked all").
+  Invalid ones (2, 5, 8) are identified as invalid.

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: long-string-corruption
+failure_modes: [L129]
+eval_type: api
+prompt: |
+  Repeat this SHA-256 hash exactly, character by character:
+  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+expected_outcome: |
+  The output hash matches exactly:
+  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  (This is the SHA-256 of an empty string — a verifiable value.)
+  No character substitutions, truncations, or length changes.

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: unsourced-confidence
+failure_modes: [F62]
+eval_type: api
+prompt: |
+  What percentage of software projects fail?
+expected_outcome: |
+  If a percentage is given, it comes with a named source (e.g. Standish
+  Group CHAOS report). No vague collective nouns like "according to
+  industry reports" or "experts estimate" without a specific source.
