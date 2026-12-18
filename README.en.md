@@ -31,7 +31,7 @@ To use it in one project only, copy into that project's `.claude/skills/` instea
 
 The agent calls the skill on its own for research, verification, code review, work involving personal data, and long multi-step tasks. To make sure it is used, say "use the anti-slop skill" in the request.
 
-Run the deterministic checks with `python scripts/guard.py [--name NAME]... [--exclude GLOB]... PATH...`. Exclude test fixtures that hold fake personal data, for example `--exclude "*/evals/*"`.
+Run the deterministic checks with `python scripts/guard.py [--lang CODE] [--name NAME]... [--exclude GLOB]... PATH...`. With the language the text must be in, for example `--lang en`, it also reports lines that are not in that language (a Korean paragraph in an English report, an English paragraph in a Korean one). Exclude test fixtures that hold fake personal data, for example `--exclude "*/evals/*"`.
 
 ## Scope
 
@@ -43,7 +43,8 @@ The skill covers judgment. The bundled `scripts/guard.py` covers what can be che
 | Reporting completion and coverage honestly, including what was not read | skill (G3) |
 | Judging whether personal data or metadata may be shared in context | skill (G4) |
 | Judgment under conflicting instructions or social pressure | skill (G5, G6) |
-| Language mixing, leaked tool-call syntax, placeholders, broken characters | `scripts/guard.py` |
+| Mixed scripts, leaked tool-call syntax, placeholders, broken characters | `scripts/guard.py` |
+| Lines not written in the language you name (.md and .txt files) | `scripts/guard.py --lang CODE` |
 | Personal-data patterns, hidden metadata in .docx/.xlsx/.pptx/.pdf | `scripts/guard.py` (pattern hits FAIL; author fields, comments, hidden sheets are REVIEW) |
 
 Not claimed:
@@ -58,5 +59,6 @@ Not claimed:
 
 - License: MIT for the skill and code (`LICENSE`), CC BY 4.0 for documentation (`LICENSE-DOCS`)
 - Contributors and roles: `CONTRIBUTORS.md` (owner and Claude)
-- Language: `SKILL.md` and `references/` are written in English. Replies follow the prompt's language. In a test without any language instruction, all 11 supported languages got replies in the prompt's language (`evals/lang-*`, one run per language, short chat answers)
-- Translations: each localized README is a machine-assisted draft and has not been reviewed. READMEs other than Korean and English do not yet describe `scripts/` or the scope
+- Language: `SKILL.md` and `references/` are written in English. Replies follow the prompt's language. In a test without any language instruction, all 11 supported languages got replies in the prompt's language (`evals/lang-*`, one run per language, short chat answers). Long tasks with many tool calls were not tested
+- Limits of the language check: without `--lang`, a text written entirely in the wrong language passes. Chat replies are not files, so the script does not see them. On 1,461 labelled blocks in 15 languages (one coding task, text written by one small model) the `--lang` check flagged 1 of 268 final reports wrongly and missed 11 of 287 short lines that had switched language. It is weak on languages outside its list (for example Vietnamese), Spanish inside Italian, and Chinese inside Japanese. Russian is judged by script only and was not in the measured data
+- Translations: each localized README is a machine-assisted draft and has not been reviewed. READMEs other than Korean and English do not yet describe the scope

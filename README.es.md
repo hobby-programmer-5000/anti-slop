@@ -13,10 +13,13 @@ Una habilidad que audita los fallos de la salida de una IA antes de entregarla: 
 | `references/audit-checklist.md` | Lista de comprobación A–Z antes de entregar |
 | `references/evidence-ledger.md` | Plantillas para registrar afirmaciones, cifras, citas y datos personales |
 | `evals/` | Casos de prueba A/B |
+| `scripts/guard.py` | Comprobaciones deterministas antes de entregar (solo biblioteca estándar) |
 
 ## Uso
 
 Copia `SKILL.md` y `references/` en tu directorio de habilidades y configura el agente para leer `SKILL.md` antes de trabajar.
+
+Antes de entregar un archivo, ejecuta `python scripts/guard.py --lang es <ruta>`. Con `--lang` indicas el idioma en que debe estar el texto, y el script también señala las líneas que no están en ese idioma (por ejemplo, un párrafo en inglés dentro de un informe en español). Copia también `scripts/` en tu directorio de habilidades.
 
 ## Estado
 

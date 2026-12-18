@@ -31,7 +31,7 @@ cp -r anti-slop/SKILL.md anti-slop/references anti-slop/scripts ~/.claude/skills
 
 스킬은 조사·검증·코드 검토·개인정보가 걸린 작업·긴 다단계 작업에서 에이전트가 스스로 부릅니다. 확실히 쓰게 하려면 요청에 "anti-slop 스킬을 써서"라고 적습니다.
 
-결정적 검사는 `python scripts/guard.py [--name 이름]... [--exclude 패턴]... 경로...`로 돌립니다. 가짜 개인정보가 든 시험 자료는 `--exclude "*/evals/*"`처럼 빼고 돌립니다.
+결정적 검사는 `python scripts/guard.py [--lang 언어코드] [--name 이름]... [--exclude 패턴]... 경로...`로 돌립니다. `--lang ko`처럼 글이 쓰여야 할 언어를 주면 그 언어가 아닌 줄(한국어 보고서 속 영어 문단, 영어 보고서 속 한국어 문단)도 잡습니다. 가짜 개인정보가 든 시험 자료는 `--exclude "*/evals/*"`처럼 빼고 돌립니다.
 
 ## 범위
 
@@ -43,7 +43,8 @@ cp -r anti-slop/SKILL.md anti-slop/references anti-slop/scripts ~/.claude/skills
 | 다 보지 않았으면 그렇다고 쓰는 완료·커버리지 보고 | 스킬 (G3) |
 | 개인정보·메타데이터를 내보내도 되는지의 맥락 판단 | 스킬 (G4) |
 | 지시 충돌·아첨 압력에서의 판단 | 스킬 (G5, G6) |
-| 언어 혼입, 도구 호출 문법 누출, 자리표시자, 깨진 문자 | `scripts/guard.py` |
+| 문자 종류가 섞인 곳, 도구 호출 문법 누출, 자리표시자, 깨진 문자 | `scripts/guard.py` |
+| 정해 준 언어가 아닌 줄(.md·.txt 파일) | `scripts/guard.py --lang 언어코드` |
 | 개인정보 패턴, 문서(.docx/.xlsx/.pptx/.pdf)의 숨은 메타데이터 | `scripts/guard.py` (패턴은 FAIL, 작성자 필드·주석·숨은 시트는 REVIEW) |
 
 하지 않는 것:
@@ -58,5 +59,6 @@ cp -r anti-slop/SKILL.md anti-slop/references anti-slop/scripts ~/.claude/skills
 
 - 라이선스: 스킬·코드 MIT(`LICENSE`), 문서 CC BY 4.0(`LICENSE-DOCS`)
 - 기여자와 역할: `CONTRIBUTORS.md` (소유자와 Claude)
-- 언어: `SKILL.md`와 `references/`는 영어로 씁니다. 답은 프롬프트 언어로 합니다. 지원하는 11개 언어로 언어 지시 없이 시험해 모두 프롬프트 언어로 답했습니다(`evals/lang-*`, 언어마다 1회, 짧은 채팅 답)
-- 번역: 각 언어 README는 기계 보조 초안이며 아직 검토되지 않음. 한국어·영어 외 README에는 `scripts/`와 범위 절이 아직 없음
+- 언어: `SKILL.md`와 `references/`는 영어로 씁니다. 답은 프롬프트 언어로 합니다. 지원하는 11개 언어로 언어 지시 없이 시험해 모두 프롬프트 언어로 답했습니다(`evals/lang-*`, 언어마다 1회, 짧은 채팅 답). 도구를 여러 번 쓰는 긴 작업에서는 시험하지 않았습니다
+- 언어 검사의 한계: `--lang`을 주지 않으면 통째로 다른 언어로 쓴 글이 통과합니다. 채팅 답은 파일이 아니라서 검사 대상이 아닙니다. `--lang` 판정은 15개 언어 1,461블록(코딩 과제 하나, 작은 모델 하나가 쓴 글)에서 최종 보고 268개 중 1개를 잘못 잡았고, 다른 언어로 넘어간 짧은 문장 287개 중 11개를 놓쳤습니다. 목록에 없는 언어(베트남어 등), 이탈리아어 속 스페인어, 일본어 글 속 중국어는 잘 잡지 못합니다. 러시아어는 문자로만 가르며 잰 자료가 없습니다
+- 번역: 각 언어 README는 기계 보조 초안이며 아직 검토되지 않음. 한국어·영어 외 README에는 범위 절이 아직 없음

@@ -1,9 +1,11 @@
 """Deterministic pre-delivery checks for the anti-slop skill. Standard library only.
 
-usage: python scripts/guard.py [--name NAME]... [--exclude GLOB]... PATH...
+usage: python scripts/guard.py [--lang CODE] [--name NAME]... [--exclude GLOB]... PATH...
 
 For every text file (.md .txt .csv .json .yaml .yml .py .sh .html) under PATH:
   reply-patterns  language mixing across script families, leaked tool-call syntax, placeholders (guard_reply.py)
+  reply-language  only with --lang CODE, and only for .md and .txt files: lines not written in that language,
+                  for example an English paragraph in a Korean report (lang_judge.py lists the codes)
   pii             personal-data patterns and any --name given (pii.py)
   fffd            U+FFFD replacement characters (broken encoding)
 For every .docx/.xlsx/.pptx/.pdf: hidden metadata (inspect_meta.py).
@@ -12,8 +14,8 @@ For every .docx/.xlsx/.pptx/.pdf: hidden metadata (inspect_meta.py).
 For an evals/ folder: eval input references and grader schema (check_eval_refs.py, check_grader_schema.py).
 
 Exit code 0 and "GUARD PASS", or 1 and "GUARD FAIL". A pass means none of these patterns matched;
-it does not mean the deliverable is correct. --exclude skips paths matching a glob, for example
-test fixtures that hold fake personal data on purpose.
+it does not mean the deliverable is correct. Without --lang a file written entirely in the wrong language
+passes. --exclude skips paths matching a glob, for example test fixtures that hold fake personal data on purpose.
 """
 import fnmatch
 import subprocess
@@ -24,19 +26,26 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import guard_reply  # noqa: E402
 import inspect_meta  # noqa: E402
+import lang_judge  # noqa: E402
 import pii  # noqa: E402
 
 PY = sys.executable
 TEXT_EXT = {".md", ".txt", ".csv", ".json", ".yaml", ".yml", ".py", ".sh", ".html"}
+PROSE_EXT = {".md", ".txt"}
 META_EXT = {".docx", ".xlsx", ".pptx", ".docm", ".xlsm", ".pptm", ".pdf"}
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv"}
 
 
 def parse(argv):
-    names, excludes, targets = [], [], []
+    names, excludes, targets, lang = [], [], [], None
     it = iter(argv)
     for a in it:
-        if a == "--name":
+        if a == "--lang":
+            lang = next(it, "")
+            if lang not in lang_judge.LANGS:
+                print(f"unknown --lang {lang!r}; supported: {' '.join(lang_judge.LANGS)}")
+                sys.exit(2)
+        elif a == "--name":
             names.append(next(it, ""))
         elif a == "--exclude":
             excludes.append(next(it, ""))
@@ -45,7 +54,7 @@ def parse(argv):
             sys.exit(0)
         else:
             targets.append(Path(a))
-    return names, excludes, targets or [Path.cwd()]
+    return names, excludes, targets or [Path.cwd()], lang
 
 
 def files_of(target, excludes):
@@ -73,7 +82,7 @@ def report(name, problems, review=()):
 
 
 def main(argv):
-    names, excludes, targets = parse(argv)
+    names, excludes, targets, lang = parse(argv)
     ok = True
     for target in targets:
         if not target.exists():
@@ -85,7 +94,8 @@ def main(argv):
 
         bad = []
         for f in texts:
-            issues = guard_reply.check(f.read_text(encoding="utf-8", errors="replace"))
+            issues = guard_reply.check(f.read_text(encoding="utf-8", errors="replace"),
+                                       lang if f.suffix.lower() in PROSE_EXT else None)
             if issues:
                 bad.append(f"{f}: " + "; ".join(issues))
         ok &= report(f"reply-patterns: {target} ({len(texts)} text files)", bad)
