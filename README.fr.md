@@ -13,10 +13,13 @@ Une compétence qui audite les défaillances des sorties d'IA avant leur livrais
 | `references/audit-checklist.md` | Liste de contrôle A–Z avant soumission |
 | `references/evidence-ledger.md` | Modèles d'enregistrement des affirmations, chiffres, citations et données personnelles |
 | `evals/` | Cas de test A/B |
+| `scripts/guard.py` | Vérifications déterministes avant remise (bibliothèque standard uniquement) |
 
 ## Utilisation
 
 Copiez `SKILL.md` et `references/` dans votre répertoire de compétences, et configurez l'agent pour lire `SKILL.md` avant le travail.
+
+Avant de remettre un fichier, lancez `python scripts/guard.py --lang fr <chemin>`. Avec `--lang`, vous indiquez la langue dans laquelle le texte doit être écrit, et le script signale aussi les lignes qui ne sont pas dans cette langue (par exemple un paragraphe en anglais dans un rapport en français). Copiez aussi `scripts/` dans votre répertoire de compétences.
 
 ## État
 

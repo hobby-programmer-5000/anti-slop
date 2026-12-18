@@ -13,10 +13,13 @@ AIの出力を世に出す前に失敗を監査するスキルです。対象は
 | `references/audit-checklist.md` | 提出前のA–Zチェックリスト |
 | `references/evidence-ledger.md` | 主張・数値・引用・個人情報の記録テンプレート |
 | `evals/` | A/Bテストケース |
+| `scripts/guard.py` | 提出前の決定的チェック（標準ライブラリのみ） |
 
 ## 使い方
 
 `SKILL.md` と `references/` をスキルディレクトリにコピーし、実作業の前にエージェントが `SKILL.md` を読むよう設定します。
+
+ファイルを渡す前に `python scripts/guard.py --lang ja <パス>` を実行します。`--lang` に文章の言語を指定すると、その言語で書かれていない行（日本語の報告書に混じった英語の段落など）も報告します。`scripts/` もスキルディレクトリにコピーしてください。
 
 ## 状態
 

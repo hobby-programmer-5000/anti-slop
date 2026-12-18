@@ -13,10 +13,13 @@ Ein Skill, der die Ausgaben einer KI vor der Auslieferung auf Fehler prüft: Hal
 | `references/audit-checklist.md` | A–Z-Checkliste vor der Abgabe |
 | `references/evidence-ledger.md` | Vorlagen für Aussagen, Zahlen, Zitate und personenbezogene Daten |
 | `evals/` | A/B-Testfälle |
+| `scripts/guard.py` | Deterministische Prüfungen vor der Abgabe (nur Standardbibliothek) |
 
 ## Verwendung
 
 Kopiere `SKILL.md` und `references/` in dein Skill-Verzeichnis und stelle den Agenten so ein, dass er `SKILL.md` vor der Arbeit liest.
+
+Führe vor der Abgabe einer Datei `python scripts/guard.py --lang de <Pfad>` aus. Mit `--lang` gibst du die Sprache an, in der der Text stehen muss; das Skript meldet dann auch Zeilen, die nicht in dieser Sprache geschrieben sind (zum Beispiel einen englischen Absatz in einem deutschen Bericht). Kopiere auch `scripts/` in dein Skill-Verzeichnis.
 
 ## Status
 

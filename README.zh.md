@@ -13,10 +13,13 @@
 | `references/audit-checklist.md` | 提交前 A–Z 清单 |
 | `references/evidence-ledger.md` | 主张、数值、引用与个人信息的记录模板 |
 | `evals/` | A/B 测试用例 |
+| `scripts/guard.py` | 提交前的确定性检查（仅用标准库） |
 
 ## 使用
 
 将 `SKILL.md` 与 `references/` 复制到技能目录，并配置智能体在正式工作前读取 `SKILL.md`。
+
+交付文件前运行 `python scripts/guard.py --lang zh <路径>`。用 `--lang` 指定文本应使用的语言后，脚本还会报告不是用该语言写的行（例如中文报告里的英文段落）。请把 `scripts/` 也复制到技能目录。
 
 ## 状态
 
